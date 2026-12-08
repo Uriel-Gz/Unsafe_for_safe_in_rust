@@ -1,148 +1,102 @@
-# Unsafe Code Analysis Tools for Rust
+# Herramienta para detección y modificación de código unsafe en Rust
 
-Este repositorio contiene un conjunto de herramientas para analizar y procesar código unsafe en proyectos Rust. Las herramientas están diseñadas para ayudar en la identificación, extracción y análisis de patrones de uso de bloques unsafe en repositorios Rust.
+Este repositorio incluye el flujo principal de análisis y modificación de bloques `unsafe` en Rust, implementado en `rmorph/`.
 
-## Estructura Adoptada para el Proyecto
-```
-.
-├── code_src/                     # Directorio de código fuente
-│   ├── extractor.py              # Extractor de código unsafe
-│   ├── html_to_json_converter.py # Conversor de HTML a JSON
-│   └── modifier.py               # Modificador de código
-├── Documentacion/                # Documentación del proyecto
-└── structures/                   # Estructuras de datos y pruebas
-```
+## Objetivo
 
-## Requisitos Previos
+- Detectar bloques `unsafe` en archivos o directorios Rust.
+- Extraer esos bloques a artefactos de salida.
+- Identificar patrones relevantes dentro del código `unsafe`.
+- Aplicar reemplazos automáticos cuando corresponda.
+- Generar sugerencias de código seguro.
 
-- Python 3.7 o superior
-- BeautifulSoup4 (para procesamiento HTML)
-- Rust (última versión estable)
+## Alcance
 
-Para instalar las dependencias de Python:
+Este repositorio mantiene el flujo principal en Rust (`rmorph/`).
 
-```bash
-pip install beautifulsoup4
-```
+## Requisitos previos
 
-## Herramientas Disponibles
+- Rust (`rustc` y `cargo`) instalado y en `PATH`.
+- Permisos de lectura y escritura sobre la carpeta que se va a analizar.
+- Opcional: Python 3 si se desea revisar los scripts heredados en `code_src/`.
 
-### 1. HTML to JSON Converter
+## Compilar y ejecutar
 
-Esta herramienta convierte archivos HTML que contienen análisis de código unsafe en archivos JSON estructurados.
-
-#### Uso
+Desde la raíz del repositorio:
 
 ```bash
-python html_to_json_converter.py
+cargo build --manifest-path rmorph/Cargo.toml
+cargo run --manifest-path rmorph/Cargo.toml
 ```
 
-La herramienta solicitará la ruta del directorio que contiene los archivos HTML a procesar. Los archivos JSON resultantes se guardarán en una subcarpeta `json_visualizer`.
-
-#### Estructura del JSON generado
-
-```json
-{
-  "repositorio": "nombre-repo",
-  "archivos": [
-    {
-      "ruta": "path/to/file.rs",
-      "ocurrencias": [
-        {
-          "linea": 123,
-          "codigo": "unsafe { ... }"
-        }
-      ]
-    }
-  ],
-  "total_ocurrencias": 42
-}
-```
-
-También se genera un archivo `summary.json` con estadísticas globales del procesamiento.
-
-### 2. Extractor de Código Unsafe
-
-Herramienta para extraer bloques de código unsafe directamente de repositorios Rust.
-
-#### Uso
+También puede compilar la versión release:
 
 ```bash
-python extractor.py <ruta-repositorio>
+cargo build --release --manifest-path rmorph/Cargo.toml
+cargo run --release --manifest-path rmorph/Cargo.toml
 ```
 
-### 3. Modificador de Código
+## Menú interactivo
 
-Utilidad para modificar y refactorizar código unsafe en proyectos Rust.
+El programa principal es interactivo y ofrece estas opciones:
 
-#### Uso
+- `1` — Extraer código `unsafe`
+- `2` — Reemplazar código `unsafe`
+- `3` — Obtener sugerencias de código seguro
+- `4` — Salir
+
+Cuando elija una acción, se le pedirá la ruta del archivo o directorio Rust a analizar.
+
+### Ejemplo rápido
 
 ```bash
-python modifier.py <ruta-repositorio>
+cargo run --manifest-path rmorph/Cargo.toml
 ```
 
-## Flujo de Trabajo Recomendado
+Luego:
 
-1. **Preparación**: 
-   - Colocar los archivos o directorios de código Rust en la carpeta `projects_to_review`
-   - Asegurarse de que todas las dependencias están instaladas
+1. Seleccione `1`.
+2. Ingrese una ruta de prueba, por ejemplo:
 
-2. **Extracción de Código Unsafe**: 
-   ```bash
-   cd code_src
-   python extractor.py
-   ```
-   Esto analizará los proyectos en `projects_to_review` y generará archivos HTML con los resultados.
+```text
+rmorph/examples
+```
 
-3. **Conversión a JSON**: 
-   ```bash
-   python html_to_json_converter.py
-   ```
-   Convertir los archivos HTML generados a formato JSON estructurado.
+o un archivo puntual:
 
-4. **Análisis de Patrones**: 
-   ```bash
-   python patter.py
-   ```
-   Identificar y analizar patrones en el código unsafe encontrado.
+```text
+rmorph/examples/assign_to_deref/simple.rs
+```
 
-5. **Modificación (opcional)**: 
-   ```bash
-   python modifier.py
-   ```
-   Aplicar modificaciones o refactorizaciones si es necesario.
+## Estructura principal
 
-## Estructura de los Resultados (aquellas que son necesaria para usar la herramienta *)
+- `rmorph/src/main.rs` — menú principal y flujo de ejecución.
+- `rmorph/src/extractor.rs` — extracción de bloques `unsafe`.
+- `rmorph/src/pattern_detector.rs` — detección de patrones.
+- `rmorph/src/modifier.rs` — reemplazos automáticos.
+- `rmorph/src/suggestions.rs` — sugerencias de código seguro.
 
+## Salida generada
 
-- `projects_to_review/`: Carpeta donde se colocan los proyectos a analizar  *
-- `reviewed_projects/`: Contiene los proyectos ya analizados                *
-- `results/`: Contiene los archivos/proyectos modificados por la herramienta modifier.py.
-- `Documentacion/repositories_analised/`: Archivos HTML con los resultados del análisis, dichos archivos pueden mostrar ms en profundidad el código de donde se sacó el fragmento correspondiente, esto se hace haciendo click en el nombre del archivo que aparece en la visualización.
-- `Documentacion/repositories_analised/json_visualizer/`: Archivos JSON procesados, utiles para tener conocimenito puntual de los resultdos, no asi todo el código del mismo.
+Por defecto, la extracción crea carpetas de resultados bajo la raíz del proyecto, como `result/` y, según la opción, `result_changed/`, pero esto tras modificar.
 
-## Contribuir
+## Documento final del proyecto
 
-Las contribuciones son bienvenidas. Por favor, sigue estos pasos:
+El informe final y otros documentos técnicos del proyecto, tales como diagramas y referencias analizadas se encuentran en la carpeta `docs/`.
 
-1. Fork el repositorio
-2. Crea una rama para tu feature (`git checkout -b feature/AmazingFeature`)
-3. Commit tus cambios (`git commit -m 'Add some AmazingFeature'`)
-4. Push a la rama (`git push origin feature/AmazingFeature`)
-5. Abre un Pull Request
+## Notas importantes
 
-## Licencia
+- Las rutas y comandos documentados en este README corresponden al flujo real de `rmorph`.
+- Si se quiere analizar un proyecto grande, conviene probar primero sobre un subdirectorio o archivo pequeño.
 
-Este proyecto está bajo la Licencia MIT - ver el archivo [LICENSE](LICENSE) para más detalles.
+## Problemas frecuentes
+
+- `cargo` no está en `PATH`: instalar Rust desde https://rustup.rs/.
+- Ruta inválida: introducir la ruta completa o relativa correcta al archivo/directorio.
+- Error de parseo: revisar si el archivo Rust usa sintaxis poco habitual o macros complejas.
+- Error en ejecución: revisar que el proyecto compila antes de aplicarle la herramineta, en caso contrario no se asegura que pueda ser de alguna utilidad.
 
 ## Contacto
 
-Uriel Gz - [Github](https://github.com/Uriel-Gz)
+- Autor: Alexis Uriel Guzman — https://github.com/Uriel-Gz
 
-Link del proyecto: [https://github.com/Uriel-Gz/Unsafe_for_safe_in_rust](https://github.com/Uriel-Gz/Unsafe_for_safe_in_rust)
-
-## Reconocimientos
-
-* [Rust Programming Language](https://www.rust-lang.org/)
-* [Beautiful Soup Documentation](https://www.crummy.com/software/BeautifulSoup/bs4/doc/)
-* Todos los mantenedores de repositorios analizados

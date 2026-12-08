@@ -1,7 +1,7 @@
 # Directorios y archivos que se ignoran
 
 # Directorio de compilación
-structures/target/
+target/
 
 # Archivos de depuración
 .debug/
@@ -127,9 +127,14 @@ workflows/
 
 # Ignorar carpeta de resultados
 result/
+result_changed/
+report/
 
 # Ignorar caché y archivos compilados de Python
 __pycache__/
 *.py[cod]
 *.pyo
 *.pyd
+
+# Ignorar el programa que hace practicamente lo mismo que este repo
+SafeNet-main/
