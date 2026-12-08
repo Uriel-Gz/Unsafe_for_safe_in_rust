@@ -18,7 +18,6 @@ Este repositorio mantiene el flujo principal en Rust (`rmorph/`).
 
 - Rust (`rustc` y `cargo`) instalado y en `PATH`.
 - Permisos de lectura y escritura sobre la carpeta que se va a analizar.
-- Opcional: Python 3 si se desea revisar los scripts heredados en `code_src/`.
 
 ## Compilar y ejecutar
 
