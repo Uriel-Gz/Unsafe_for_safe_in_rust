@@ -12,7 +12,7 @@ Este repositorio incluye el flujo principal de análisis y modificación de bloq
 
 ## Alcance
 
-Este repositorio mantiene el flujo principal en Rust (`rmorph/`). Los scripts legacy en `code_src/` se conservan solo por compatibilidad histórica, pero no son la ruta recomendada para uso actual.
+Este repositorio mantiene el flujo principal en Rust (`rmorph/`).
 
 ## Requisitos previos
 
@@ -82,7 +82,7 @@ Por defecto, la extracción crea carpetas de resultados bajo la raíz del proyec
 
 ## Documento final del proyecto
 
-El informe final y otros documentos técnicos del proyecto, tales como diagramas y referencias analizadas se encuentran en la carpeta `Documentacion/`.
+El informe final y otros documentos técnicos del proyecto, tales como diagramas y referencias analizadas se encuentran en la carpeta `docs/`.
 
 ## Notas importantes
 
@@ -98,5 +98,5 @@ El informe final y otros documentos técnicos del proyecto, tales como diagramas
 
 ## Contacto
 
-- Autor: Uriel Gz — https://github.com/Uriel-Gz
+- Autor: Alexis Uriel Guzman — https://github.com/Uriel-Gz
 

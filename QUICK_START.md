@@ -9,8 +9,8 @@ Guía mínima para la versión actual de `rmorph`.
 ## 1) Clonar y entrar al repositorio
 
 ```bash
-git clone <URL-del-repo>
-cd <carpeta-del-repo>
+git clone https://github.com/Uriel-Gz/Unsafe_for_safe_in_rust.git
+cd Unsafe_for_safe_in_rust
 ```
 
 ## 2) Compilar
@@ -55,7 +55,7 @@ rmorph/examples/assign_to_deref/simple.rs
 La extracción genera carpetas como `result/` y, en algunos flujos, `result_changed/` según la opción elegida.
 
 ## Notas
-- Los scripts legacy en `code_src/` quedan como referencia histórica; el flujo principal y mantenido es `rmorph/`.
+- El flujo principal y mantenido es `rmorph/`.
 - Para una compilación optimizada:
 
 ```bash

@@ -27,6 +27,7 @@ impl TemplateManager {
             "assign_to_deref".to_string(),
             "mem::replace(var, expr)".to_string(),
         );
+        // falta encontrar un remplazo adecuado para raw_addr_expr, por lo que se deja como un placeholder
         templates.insert(
             "raw_addr_expr".to_string(),
             "safe_raw_addr(var)".to_string(),
